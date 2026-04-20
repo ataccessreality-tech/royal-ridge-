@@ -1,0 +1,771 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --green:#0D5C3A;
+  --green2:#1A7A50;
+  --green3:#0A4229;
+  --gold:#B89650;
+  --gold2:#D4AF72;
+  --gold3:#F0D090;
+  --cream:#FAF7F0;
+  --parchment:#F2EBD8;
+  --ink:#1A1208;
+  --ink2:#3D3020;
+  --ink3:#7A6A50;
+  --white:#FFFFFF;
+}
+body{background:#E8E2D8;font-family:'Jost',sans-serif;color:var(--ink);}
+.doc{width:860px;margin:0 auto;}
+.page{background:var(--white);margin:0 0 3px;overflow:hidden;position:relative;}
+
+/* ── COVER ── */
+.cover{height:1100px;background:var(--green3);position:relative;display:flex;flex-direction:column;}
+.cover-texture{position:absolute;inset:0;opacity:0.06;background-image:repeating-linear-gradient(45deg,var(--white) 0,var(--white) 1px,transparent 0,transparent 50%);background-size:12px 12px;}
+.cover-top{position:relative;z-index:2;padding:40px 56px 0;display:flex;justify-content:space-between;align-items:flex-start;}
+.rera-badge{border:1px solid rgba(184,150,80,0.4);padding:8px 14px;text-align:center;}
+.rera-text{font-size:9px;color:var(--gold2);letter-spacing:0.12em;text-transform:uppercase;display:block;}
+.rera-no{font-size:8px;color:rgba(255,255,255,0.4);margin-top:2px;display:block;}
+.brand-top{text-align:right;}
+.brand-top-sub{font-size:10px;color:var(--gold2);letter-spacing:0.15em;text-transform:uppercase;}
+.brand-top-name{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold);letter-spacing:0.05em;line-height:1;}
+.brand-top-tag{font-size:10px;color:rgba(255,255,255,0.4);font-style:italic;margin-top:3px;}
+
+.cover-body{flex:1;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;align-items:end;padding:0 56px 56px;}
+.cover-left{padding-bottom:40px;}
+.cover-for{font-size:10px;color:var(--gold2);letter-spacing:0.22em;text-transform:uppercase;margin-bottom:16px;}
+.cover-name{font-family:'Playfair Display',serif;font-size:56px;font-weight:400;color:var(--white);line-height:1.0;margin-bottom:6px;}
+.cover-name em{font-style:italic;color:var(--gold2);}
+.cover-tagline{font-size:13px;color:rgba(255,255,255,0.5);font-weight:300;margin-bottom:32px;line-height:1.6;max-width:300px;}
+.cover-unit-badge{background:rgba(184,150,80,0.15);border:1px solid rgba(184,150,80,0.4);padding:18px 24px;display:inline-block;}
+.cub-row{display:flex;gap:32px;}
+.cub-item{}
+.cub-label{font-size:9px;color:var(--gold2);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:4px;}
+.cub-val{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--white);}
+.cub-unit{font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px;}
+
+.cover-right{display:flex;flex-direction:column;align-items:flex-end;gap:16px;padding-bottom:40px;}
+.cover-img-main{width:100%;height:340px;object-fit:cover;opacity:0.88;}
+.cover-img-night{width:100%;height:180px;object-fit:cover;opacity:0.78;margin-top:8px;}
+
+.cover-strip{background:var(--gold);padding:14px 56px;display:grid;grid-template-columns:repeat(4,1fr);position:relative;z-index:2;}
+.cs-item{}
+.cs-label{font-size:8px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(26,18,8,0.55);}
+.cs-val{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--ink);margin-top:2px;}
+.cs-sub{font-size:9px;color:rgba(26,18,8,0.5);margin-top:1px;}
+
+/* ── SECTION HEADER ── */
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:28px;}
+.sec-no{font-size:10px;color:var(--gold);letter-spacing:0.1em;font-weight:500;}
+.sec-line{flex:1;height:1px;background:rgba(184,150,80,0.3);}
+.sec-title{font-size:11px;color:var(--ink3);letter-spacing:0.18em;text-transform:uppercase;}
+
+/* ── GREETING ── */
+.greeting-pg{padding:72px 64px;}
+.g-eyebrow{font-size:10px;color:var(--gold);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:18px;}
+.g-salute{font-family:'Playfair Display',serif;font-size:48px;font-weight:400;color:var(--ink);line-height:1.05;margin-bottom:6px;}
+.g-salute em{font-style:italic;color:var(--green2);}
+.g-rule{width:40px;height:2px;background:var(--gold);margin:22px 0;}
+.g-body{font-size:14px;font-weight:300;color:var(--ink2);line-height:1.9;max-width:560px;}
+.g-body p+p{margin-top:16px;}
+.g-family-box{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.gf-card{background:var(--cream);border-left:3px solid var(--gold);padding:18px 20px;}
+.gf-icon{font-size:20px;margin-bottom:8px;opacity:0.7;}
+.gf-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+.gf-desc{font-size:12px;color:var(--ink3);line-height:1.6;}
+.g-pull{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;font-style:italic;color:var(--green2);border-left:2px solid var(--green2);padding-left:22px;margin-top:36px;line-height:1.5;max-width:500px;}
+.g-sign{margin-top:32px;display:flex;align-items:center;gap:16px;}
+.g-sign-name{font-family:'Playfair Display',serif;font-size:20px;font-style:italic;color:var(--ink);}
+.g-sign-role{font-size:11px;color:var(--ink3);margin-top:2px;}
+
+/* ── UNIT HERO ── */
+.unit-hero{position:relative;}
+.unit-hero-img{width:100%;height:500px;object-fit:cover;display:block;}
+.unit-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,42,25,0.85) 0%,transparent 55%);}
+.unit-hero-caption{position:absolute;bottom:0;left:0;right:0;padding:40px 56px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;}
+.uhc-title{font-family:'Playfair Display',serif;font-size:40px;font-weight:400;color:var(--white);line-height:1.1;}
+.uhc-sub{font-size:12px;color:rgba(255,255,255,0.55);margin-top:6px;}
+.uhc-badge{background:var(--gold);padding:12px 20px;text-align:center;}
+.uhc-badge-val{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);}
+.uhc-badge-lbl{font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(26,18,8,0.55);margin-top:2px;}
+
+/* ── RENDERS ── */
+.renders-body{padding:48px 56px;}
+.renders-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.render-card{position:relative;overflow:hidden;}
+.render-card img{width:100%;height:220px;object-fit:cover;display:block;}
+.render-label{position:absolute;bottom:0;left:0;right:0;padding:8px 14px;background:rgba(10,42,25,0.7);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.8);}
+
+/* ── FLOOR PLAN ── */
+.fp-pg{padding:56px;}
+.fp-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:start;}
+.fp-img-wrap{background:var(--parchment);padding:24px;position:relative;}
+.fp-img-wrap img{width:100%;display:block;}
+.fp-north{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--gold);}
+.fp-info{}
+.fp-headline{font-family:'Playfair Display',serif;font-size:28px;font-weight:600;color:var(--ink);margin-bottom:6px;line-height:1.2;}
+.fp-subhead{font-size:12px;color:var(--ink3);line-height:1.6;margin-bottom:24px;}
+.fp-areas{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--parchment);margin-bottom:20px;}
+.fp-area-item{padding:14px 12px;border-right:1px solid var(--parchment);text-align:center;}
+.fp-area-item:last-child{border-right:none;}
+.fp-area-label{font-size:9px;color:var(--ink3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:4px;}
+.fp-area-val{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--green2);}
+.fp-area-unit{font-size:9px;color:var(--ink3);margin-top:1px;}
+.fp-rooms{display:flex;flex-direction:column;gap:0;}
+.fp-room{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--parchment);}
+.fp-room-name{font-size:12px;color:var(--ink2);}
+.fp-room-size{font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);}
+.fp-room-note{font-size:9px;color:var(--ink3);margin-top:1px;text-align:right;}
+.fp-vastu{margin-top:16px;background:rgba(13,92,58,0.06);border-left:3px solid var(--green2);padding:12px 16px;}
+.fp-vastu-title{font-size:10px;color:var(--green2);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;}
+.fp-vastu-body{font-size:11px;color:var(--ink2);line-height:1.6;}
+
+/* ── FAMILY FIT ── */
+.family-pg{background:var(--green3);padding:64px 56px;position:relative;overflow:hidden;}
+.family-texture{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,var(--white) 0,var(--white) 1px,transparent 0,transparent 50%);background-size:12px 12px;}
+.family-head{position:relative;z-index:1;font-family:'Playfair Display',serif;font-size:40px;font-weight:400;color:var(--white);margin-bottom:8px;line-height:1.1;}
+.family-head em{font-style:italic;color:var(--gold2);}
+.family-sub{position:relative;z-index:1;font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:40px;}
+.family-cards{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.fc-card{background:rgba(255,255,255,0.06);border:1px solid rgba(184,150,80,0.25);padding:24px;}
+.fc-card-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.fc-icon{width:38px;height:38px;background:rgba(184,150,80,0.15);border:1px solid rgba(184,150,80,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fc-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--gold2);}
+.fc-subtitle{font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px;}
+.fc-items{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.fc-item{font-size:12px;color:rgba(255,255,255,0.7);padding-left:14px;position:relative;line-height:1.5;}
+.fc-item::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--gold);}
+
+/* ── AMENITIES ── */
+.amen-pg{padding:56px;}
+.amen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.amen-card{padding:20px 18px;border:1px solid var(--parchment);position:relative;}
+.amen-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--gold);opacity:0.5;}
+.amen-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:5px;}
+.amen-desc{font-size:11px;color:var(--ink3);line-height:1.55;}
+.amen-tag{display:inline-block;margin-top:7px;font-size:9px;padding:2px 8px;background:rgba(13,92,58,0.08);color:var(--green2);border:1px solid rgba(13,92,58,0.2);letter-spacing:0.06em;}
+
+/* ── LOCATION ── */
+.loc-pg{padding:56px;}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+.loc-items{display:flex;flex-direction:column;gap:0;}
+.loc-item{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--parchment);}
+.loc-dot{width:8px;height:8px;border-radius:50%;background:var(--green2);flex-shrink:0;}
+.loc-name{font-size:13px;font-weight:500;color:var(--ink);}
+.loc-dist{font-size:11px;color:var(--ink3);margin-left:auto;}
+.loc-map-box{background:var(--parchment);padding:24px;height:100%;}
+.loc-map-title{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.loc-map-svg{width:100%;}
+
+/* ── PRICING ── */
+.price-pg{padding:64px 56px;}
+.price-hero{background:var(--green3);padding:36px 40px;margin-bottom:28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;position:relative;overflow:hidden;}
+.price-hero-texture{position:absolute;inset:0;opacity:0.05;background-image:repeating-linear-gradient(45deg,var(--white) 0,var(--white) 1px,transparent 0,transparent 50%);background-size:12px 12px;}
+.ph-label{font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:8px;position:relative;z-index:1;}
+.ph-val{font-family:'Playfair Display',serif;font-size:52px;font-weight:400;color:var(--white);line-height:1;position:relative;z-index:1;}
+.ph-val span{font-size:20px;color:var(--gold2);vertical-align:top;margin-top:10px;display:inline-block;}
+.ph-note{font-size:11px;color:rgba(255,255,255,0.35);margin-top:8px;position:relative;z-index:1;}
+.ph-badge{background:var(--gold);padding:14px 20px;text-align:center;position:relative;z-index:1;flex-shrink:0;}
+.ph-badge-val{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--ink);line-height:1.3;}
+.ph-badge-lbl{font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(26,18,8,0.5);margin-top:3px;}
+.price-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--parchment);}
+.pb-item{padding:18px 20px;border-bottom:1px solid var(--parchment);}
+.pb-item:nth-child(odd){border-right:1px solid var(--parchment);}
+.pb-item:nth-last-child(-n+2){border-bottom:none;}
+.pb-label{font-size:10px;color:var(--ink3);margin-bottom:4px;}
+.pb-val{font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);}
+.pb-sub{font-size:10px;color:var(--ink3);margin-top:2px;}
+.plan-grid{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.plan-col-title{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.plan-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--parchment);font-size:12px;}
+.plan-row-stage{color:var(--ink2);}
+.plan-row-val{font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);}
+
+/* ── CLOSING ── */
+.closing-pg{height:440px;background:var(--green3);display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.closing-texture{position:absolute;inset:0;opacity:0.05;background-image:repeating-linear-gradient(45deg,var(--white) 0,var(--white) 1px,transparent 0,transparent 50%);background-size:12px 12px;}
+.closing-left{padding:56px 52px;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1;}
+.closing-title{font-family:'Playfair Display',serif;font-size:38px;font-weight:400;color:var(--white);line-height:1.15;}
+.closing-title em{font-style:italic;color:var(--gold2);}
+.closing-ctas{display:flex;flex-direction:column;gap:10px;}
+.cta-primary{background:var(--gold);padding:13px 24px;font-size:11px;font-weight:500;color:var(--ink);letter-spacing:0.12em;text-transform:uppercase;text-align:center;cursor:pointer;}
+.cta-secondary{border:1px solid rgba(255,255,255,0.2);padding:12px 24px;font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.1em;text-transform:uppercase;text-align:center;cursor:pointer;}
+.closing-right{position:relative;overflow:hidden;}
+.closing-right img{width:100%;height:100%;object-fit:cover;opacity:0.3;}
+.closing-contact{position:absolute;bottom:0;left:0;right:0;padding:24px 28px;display:flex;flex-direction:column;gap:5px;z-index:2;}
+.cc-line{font-size:11px;color:rgba(255,255,255,0.5);}
+.cc-line strong{color:var(--white);}
+
+/* powered */
+.powered{text-align:center;padding:14px;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;background:var(--parchment);color:var(--ink3);}
+.powered em{color:var(--gold);font-style:normal;}
+</style>
+
+<!-- ══════════════ PAGE 1: COVER ══════════════ -->
+<div class="doc">
+<div class="page">
+  <div class="cover">
+    <div class="cover-texture"></div>
+    <div class="cover-top">
+      <div class="rera-badge">
+        <span class="rera-text">AP RERA Registered</span>
+        <span class="rera-no">P02280463128</span>
+      </div>
+      <div class="brand-top">
+        <div class="brand-top-sub">Sai Amrutha's</div>
+        <div class="brand-top-name">Royal Ridge</div>
+        <div class="brand-top-tag">A luxury to live in</div>
+      </div>
+    </div>
+
+    <div class="cover-body">
+      <div class="cover-left">
+        <div class="cover-for">Exclusively prepared for</div>
+        <div class="cover-name">Dear<br><em>Shiva,</em></div>
+        <div class="cover-tagline">A home where your children thrive and your parents find peace — right in the heart of Vizianagaram.</div>
+        <div class="cover-unit-badge">
+          <div class="cub-row">
+            <div class="cub-item">
+              <div class="cub-label">Unit size</div>
+              <div class="cub-val">2004</div>
+              <div class="cub-unit">Super built-up sq ft</div>
+            </div>
+            <div class="cub-item">
+              <div class="cub-label">Carpet area</div>
+              <div class="cub-val">1541</div>
+              <div class="cub-unit">sq ft · 3 BHK</div>
+            </div>
+            <div class="cub-item">
+              <div class="cub-label">Block</div>
+              <div class="cub-val">A</div>
+              <div class="cub-unit">Units 101–601</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cover-right">
+        <img class="cover-img-main" src="D:\websites\panola-resort-and-hotel-html-template-2024-08-29-01-58-38-utc\Panola Pac\Doc\images\ARCH DAY.png" alt="Royal Ridge exterior day view">
+        <img class="cover-img-night" src="D:\websites\panola-resort-and-hotel-html-template-2024-08-29-01-58-38-utc\Panola Pac\Doc\images\NIGHT FULL CG.png" alt="Royal Ridge exterior evening">
+      </div>
+    </div>
+
+    <div class="cover-strip">
+      <div class="cs-item">
+        <div class="cs-label">Location</div>
+        <div class="cs-val">Vizianagaram</div>
+        <div class="cs-sub">Heart of the City</div>
+      </div>
+      <div class="cs-item">
+        <div class="cs-label">Configuration</div>
+        <div class="cs-val">G + 5</div>
+        <div class="cs-sub">2 Blocks · 111 units</div>
+      </div>
+      <div class="cs-item">
+        <div class="cs-label">Your unit</div>
+        <div class="cs-val">3 BHK</div>
+        <div class="cs-sub">Plinth: 1541 · SBA: 2004</div>
+      </div>
+      <div class="cs-item">
+        <div class="cs-label">Possession</div>
+        <div class="cs-val">Ready</div>
+        <div class="cs-sub">RERA certified · Vastu 100%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 2: GREETING ══════════════ -->
+<div class="page">
+  <div class="greeting-pg">
+    <div class="sec-head">
+      <div class="sec-no">01</div>
+      <div class="sec-line"></div>
+      <div class="sec-title">A personal note</div>
+    </div>
+    <div class="g-eyebrow">Personalised for Shiva &amp; family</div>
+    <div class="g-salute">Welcome home,<br><em>Shiva.</em></div>
+    <div class="g-rule"></div>
+    <div class="g-body">
+      <p>We have put together this brochure specifically for you — not as a generic catalogue, but as a genuine presentation of why we believe Royal Ridge is the right home for your family at this stage of life.</p>
+      <p>You have two children who deserve space to run, explore, and grow. You have retired parents who have earned comfort, safety, and a community that respects their pace of life. And you deserve a home that brings all of it together — without compromise.</p>
+      <p>The 2004 sq ft unit in Block A is one of our most spacious configurations. At 13'6" × 27'0" across the living and dining area, it is a home built for a family that gathers. The 5'0" wide balcony is where your parents will spend their mornings. The dedicated children's play area on the terrace is where your kids will spend their evenings. The Elder's Zone is specifically designed for their walks, rest, and community.</p>
+      <p>Vizianagaram is your city. Royal Ridge is in its heart — 1 minute from the bus stand, 3 minutes from Medicover Hospital, surrounded by schools and colleges. Everything your family needs is within a walkable distance. That is not a marketing line — it is what our residents tell us every day.</p>
+    </div>
+
+    <div class="g-family-box">
+      <div class="gf-card">
+        <div class="gf-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="8" cy="7" r="3" stroke="#0D5C3A" stroke-width="1.5"/><circle cx="15" cy="8" r="2.5" stroke="#B89650" stroke-width="1.5"/><path d="M2 18c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#0D5C3A" stroke-width="1.5" fill="none"/><path d="M15 14c2 0 5 1 5 4" stroke="#B89650" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div class="gf-title">Your two children</div>
+        <div class="gf-desc">Dedicated terrace play area, children's tot-lot within Block A, wide 5' balcony for outdoor play and safe gated community with 24-hr security.</div>
+      </div>
+      <div class="gf-card">
+        <div class="gf-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="7" r="3.5" stroke="#0D5C3A" stroke-width="1.5"/><path d="M4 20c0-3.9 3.1-7 7-7s7 3.1 7 7" stroke="#0D5C3A" stroke-width="1.5" fill="none"/><path d="M14 12l2 4" stroke="#B89650" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="gf-title">Your retired parents</div>
+        <div class="gf-desc">Dedicated Elder's Zone on terrace, lift access to all floors, jogging and walking track, and a 100% Vastu-compliant home designed for peace and wellbeing.</div>
+      </div>
+    </div>
+
+    <div class="g-pull">"Royal Ridge is not just a home. It is a community where every generation of your family will feel they belong."</div>
+
+    <div class="g-sign">
+      <div>
+        <div class="g-sign-name">The Royal Ridge Team</div>
+        <div class="g-sign-role">Sandhyaa Constructions · Vizianagaram</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 3: UNIT SHOWCASE ══════════════ -->
+<div class="page">
+  <div class="unit-hero">
+    <img class="unit-hero-img" src="D:\websites\panola-resort-and-hotel-html-template-2024-08-29-01-58-38-utc\Panola Pac\Doc\images\royal ridge arial.png" alt="Royal Ridge living room">
+    <div class="unit-hero-overlay"></div>
+    <div class="unit-hero-caption">
+      <div>
+        <div class="uhc-title">Royal Stay.<br>Royal Life.</div>
+        <div class="uhc-sub">Block A · 3 BHK · Living/Dining 13'6" × 27'0" · Balcony 5'0" wide</div>
+      </div>
+      <div class="uhc-badge">
+        <div class="uhc-badge-val">2004 sq ft</div>
+        <div class="uhc-badge-lbl">Super built-up</div>
+      </div>
+    </div>
+  </div>
+  <div class="renders-body">
+    <div class="sec-head">
+      <div class="sec-no">02</div>
+      <div class="sec-line"></div>
+      <div class="sec-title">Interior renders · your home</div>
+    </div>
+    <div class="renders-grid">
+      <div class="render-card">
+        <img src="D:\websites\panola-resort-and-hotel-html-template-2024-08-29-01-58-38-utc\Panola Pac\Doc\images\2201.jpg" alt="Kitchen">
+        <div class="render-label">Modular kitchen · 10'6" × 12'0"</div>
+      </div>
+      <div class="render-card">
+        <img src="D:\websites\panola-resort-and-hotel-html-template-2024-08-29-01-58-38-utc\Panola Pac\Doc\images\4357.jpg" alt="Master bedroom">
+        <div class="render-label">Master bedroom · 15'0" × 12'0"</div>
+      </div>
+      <div class="render-card">
+        <img src="D:\websites\panola-resort-and-hotel-html-template-2024-08-29-01-58-38-utc\Panola Pac\Doc\images\bal.jpg" alt="Balcony">
+        <div class="render-label">5'0" wide balcony · panoramic view</div>
+      </div>
+      <div class="render-card">
+        <img src="D:\websites\panola-resort-and-hotel-html-template-2024-08-29-01-58-38-utc\Panola Pac\Doc\images\2149385435.jpg" alt="Living area">
+        <div class="render-label">Lobby entrance · teak wood finish</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 4: FLOOR PLAN ══════════════ -->
+<div class="page">
+  <div class="fp-pg">
+    <div class="sec-head">
+      <div class="sec-no">03</div>
+      <div class="sec-line"></div>
+      <div class="sec-title">Your floor plan · Block A · Unit 101/201/301/401/501/601</div>
+    </div>
+    <div class="fp-grid">
+      <div>
+        <div class="fp-img-wrap">
+          <img src="D:\websites\panola-resort-and-hotel-html-template-2024-08-29-01-58-38-utc\Panola Pac\Doc\images\Screenshot 2026-04-20 223852.png" alt="Floor plan">
+          <div class="fp-north">N</div>
+        </div>
+        <div style="margin-top:12px;background:var(--parchment);padding:14px 16px;">
+          <div style="font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Unit number reference</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.7;">101 · 201 · 301 · 401 · 501 · 601<br>Block A · East wing</div>
+        </div>
+      </div>
+      <div class="fp-info">
+        <div class="fp-headline">3 BHK<br>Premium Unit</div>
+        <div class="fp-subhead">Block A · Spacious layout designed for a family of 4–6</div>
+        <div class="fp-areas">
+          <div class="fp-area-item">
+            <div class="fp-area-label">Carpet</div>
+            <div class="fp-area-val">1280</div>
+            <div class="fp-area-unit">sq ft</div>
+          </div>
+          <div class="fp-area-item">
+            <div class="fp-area-label">Plinth</div>
+            <div class="fp-area-val">1541</div>
+            <div class="fp-area-unit">sq ft</div>
+          </div>
+          <div class="fp-area-item">
+            <div class="fp-area-label">Super BU</div>
+            <div class="fp-area-val">2004</div>
+            <div class="fp-area-unit">sq ft</div>
+          </div>
+        </div>
+        <div class="fp-rooms">
+          <div class="fp-room">
+            <div class="fp-room-name">Living / Dining</div>
+            <div style="text-align:right">
+              <div class="fp-room-size">13'6" × 27'0"</div>
+              <div class="fp-room-note">Open plan · 5' balcony access</div>
+            </div>
+          </div>
+          <div class="fp-room">
+            <div class="fp-room-name">Bedroom 1</div>
+            <div style="text-align:right">
+              <div class="fp-room-size">15'0" × 10'6"</div>
+              <div class="fp-room-note">With attached toilet</div>
+            </div>
+          </div>
+          <div class="fp-room">
+            <div class="fp-room-name">Bedroom 2</div>
+            <div style="text-align:right">
+              <div class="fp-room-size">11'0" × 14'0"</div>
+              <div class="fp-room-note">Great for children's room</div>
+            </div>
+          </div>
+          <div class="fp-room">
+            <div class="fp-room-name">Bedroom 3</div>
+            <div style="text-align:right">
+              <div class="fp-room-size">15'0" × 12'0"</div>
+              <div class="fp-room-note">Ideal for parents — spacious</div>
+            </div>
+          </div>
+          <div class="fp-room">
+            <div class="fp-room-name">Kitchen</div>
+            <div style="text-align:right">
+              <div class="fp-room-size">10'6" × 12'0"</div>
+              <div class="fp-room-note">With 5' utility area</div>
+            </div>
+          </div>
+          <div class="fp-room">
+            <div class="fp-room-name">Puja room</div>
+            <div style="text-align:right">
+              <div class="fp-room-size">6'9" × 5'3"</div>
+              <div class="fp-room-note">Vastu SE corner</div>
+            </div>
+          </div>
+        </div>
+        <div class="fp-vastu">
+          <div class="fp-vastu-title">100% Vastu compliant</div>
+          <div class="fp-vastu-body">Puja room in SE · Master BR in SW · Living in NE · Kitchen placement as per Vastu — a rare fully-compliant layout your parents will truly appreciate.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 5: FAMILY FIT ══════════════ -->
+<div class="page">
+  <div class="family-pg">
+    <div class="family-texture"></div>
+    <div class="sec-head" style="position:relative;z-index:1;">
+      <div class="sec-no" style="color:var(--gold2);">04</div>
+      <div class="sec-line" style="background:rgba(184,150,80,0.2);"></div>
+      <div class="sec-title" style="color:rgba(255,255,255,0.4);">Built for your family</div>
+    </div>
+    <div class="family-head">Everything your family<br>needs, <em>under one roof.</em></div>
+    <div class="family-sub">We matched every feature of Royal Ridge to your specific family — two children, retired parents.</div>
+    <div class="family-cards">
+      <div class="fc-card">
+        <div class="fc-card-top">
+          <div class="fc-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="7" cy="6" r="2.5" stroke="#B89650" stroke-width="1.2"/><circle cx="13" cy="7" r="2" stroke="#B89650" stroke-width="1.2"/><path d="M2 16c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="#B89650" stroke-width="1.2" fill="none"/></svg>
+          </div>
+          <div>
+            <div class="fc-title">For your children</div>
+            <div class="fc-subtitle">Safe · Active · Joyful</div>
+          </div>
+        </div>
+        <ul class="fc-items">
+          <li class="fc-item">Dedicated Tot-Lot play area within Block A (570 sq ft)</li>
+          <li class="fc-item">Terrace children's play zone with elder's zone nearby</li>
+          <li class="fc-item">Fully gated community — 24-hr security + CCTV</li>
+          <li class="fc-item">Sun School just 6 minutes away</li>
+          <li class="fc-item">Sri Chaitanya College 3 minutes away for their future</li>
+          <li class="fc-item">Wide 5' balcony — safe outdoor space at home</li>
+        </ul>
+      </div>
+      <div class="fc-card">
+        <div class="fc-card-top">
+          <div class="fc-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6" r="3" stroke="#B89650" stroke-width="1.2"/><path d="M4 17c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#B89650" stroke-width="1.2" fill="none"/><path d="M14 10l2 3" stroke="#B89650" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="fc-title">For your parents</div>
+            <div class="fc-subtitle">Peaceful · Safe · Dignified</div>
+          </div>
+        </div>
+        <ul class="fc-items">
+          <li class="fc-item">Dedicated Elder's Zone on terrace — walking, seating, fresh air</li>
+          <li class="fc-item">4 Kone/Johnson lifts — no stairs needed</li>
+          <li class="fc-item">100% Vastu-compliant home — their deepest wish fulfilled</li>
+          <li class="fc-item">Medicover Hospital just 3 minutes away</li>
+          <li class="fc-item">Terrace swimming pool and walking track for active evenings</li>
+          <li class="fc-item">Bedroom 3 at 15'0"×12'0" — the largest bedroom for their comfort</li>
+        </ul>
+      </div>
+      <div class="fc-card">
+        <div class="fc-card-top">
+          <div class="fc-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="10" width="14" height="7" rx="1" stroke="#B89650" stroke-width="1.2"/><path d="M7 10V7a3 3 0 0 1 6 0v3" stroke="#B89650" stroke-width="1.2" fill="none"/></svg>
+          </div>
+          <div>
+            <div class="fc-title">For the whole family</div>
+            <div class="fc-subtitle">Together · Thriving</div>
+          </div>
+        </div>
+        <ul class="fc-items">
+          <li class="fc-item">Clubhouse with movie theatre — family movie nights every week</li>
+          <li class="fc-item">Multipurpose hall for family gatherings and celebrations</li>
+          <li class="fc-item">Gymnasium for you — fitness as a daily habit</li>
+          <li class="fc-item">Guest rooms in clubhouse for visiting relatives</li>
+          <li class="fc-item">NCG Multiplex Mall just 1 minute away — weekends sorted</li>
+        </ul>
+      </div>
+      <div class="fc-card">
+        <div class="fc-card-top">
+          <div class="fc-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#B89650" stroke-width="1.2"/><path d="M10 6v4l2.5 2.5" stroke="#B89650" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="fc-title">Your neighbourhood</div>
+            <div class="fc-subtitle">Everything in minutes</div>
+          </div>
+        </div>
+        <ul class="fc-items">
+          <li class="fc-item">Railway station — 6 minutes · fly or travel with ease</li>
+          <li class="fc-item">Bus stand — 1 minute · parents independent and mobile</li>
+          <li class="fc-item">Bhogapuram Airport — 30 min · future connectivity assured</li>
+          <li class="fc-item">Sri Chaitanya Degree College — 3 min · children's education secured</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 6: AMENITIES ══════════════ -->
+<div class="page">
+  <div class="amen-pg">
+    <div class="sec-head">
+      <div class="sec-no">05</div>
+      <div class="sec-line"></div>
+      <div class="sec-title">World-class amenities</div>
+    </div>
+    <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:400;color:var(--ink);margin-bottom:6px;line-height:1.2;">A world to <em style="font-style:italic;color:var(--green2);">escape into,</em><br>right at home.</div>
+    <div style="font-size:12px;color:var(--ink3);margin-bottom:28px;">1 acre gated community · 10,000 sq ft separate clubhouse · 4 elevators · 6 storeyed blocks</div>
+    <div class="amen-grid">
+      <div class="amen-card">
+        <div class="amen-name">Terrace pool</div>
+        <div class="amen-desc">Swim in the sky — rooftop swimming pool with panoramic city views of Vizianagaram.</div>
+        <span class="amen-tag">For the family</span>
+      </div>
+      <div class="amen-card">
+        <div class="amen-name">Children's play</div>
+        <div class="amen-desc">Dedicated Tot-Lot within Block A (570 sq ft) + terrace children's zone with swings, slides and open turf.</div>
+        <span class="amen-tag" style="background:rgba(184,150,80,0.1);color:var(--gold);border-color:rgba(184,150,80,0.3);">For your kids</span>
+      </div>
+      <div class="amen-card">
+        <div class="amen-name">Elder's Zone</div>
+        <div class="amen-desc">A dedicated terrace space for seniors — walking paths, shaded seating, fresh air and a community of peers.</div>
+        <span class="amen-tag" style="background:rgba(184,150,80,0.1);color:var(--gold);border-color:rgba(184,150,80,0.3);">For your parents</span>
+      </div>
+      <div class="amen-card">
+        <div class="amen-name">Mini movie theatre</div>
+        <div class="amen-desc">Private screening room in the clubhouse — family movie nights without leaving home.</div>
+        <span class="amen-tag">Clubhouse</span>
+      </div>
+      <div class="amen-card">
+        <div class="amen-name">Gymnasium</div>
+        <div class="amen-desc">Fitness is no more a luxury — a fully equipped gym in the clubhouse as your daily lifestyle choice.</div>
+        <span class="amen-tag">Clubhouse</span>
+      </div>
+      <div class="amen-card">
+        <div class="amen-name">Multipurpose hall</div>
+        <div class="amen-desc">A hall that holds smiles — for family gatherings, celebrations, and community events.</div>
+        <span class="amen-tag">Clubhouse</span>
+      </div>
+      <div class="amen-card">
+        <div class="amen-name">Jogging track</div>
+        <div class="amen-desc">Designer landscaped jogging track with dedicated walkways and outdoor seating areas.</div>
+        <span class="amen-tag">Outdoor</span>
+      </div>
+      <div class="amen-card">
+        <div class="amen-name">Guest rooms</div>
+        <div class="amen-desc">When relatives visit, they stay in comfort — guest rooms within the clubhouse, available on booking.</div>
+        <span class="amen-tag">Clubhouse</span>
+      </div>
+      <div class="amen-card">
+        <div class="amen-name">24-hr security</div>
+        <div class="amen-desc">Boom barriers, CCTV surveillance, access entry, and round-the-clock security — your family is always safe.</div>
+        <span class="amen-tag">Safety</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 7: LOCATION ══════════════ -->
+<div class="page">
+  <div class="loc-pg">
+    <div class="sec-head">
+      <div class="sec-no">06</div>
+      <div class="sec-line"></div>
+      <div class="sec-title">Location · in the heart of the city</div>
+    </div>
+    <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:400;color:var(--ink);margin-bottom:6px;line-height:1.2;">Everything available<br>within a <em style="font-style:italic;color:var(--green2);">walkable distance.</em></div>
+    <div style="font-size:12px;color:var(--ink3);margin-bottom:28px;">Vizianagaram · Andhra Pradesh</div>
+    <div class="loc-grid">
+      <div class="loc-items">
+        <div class="loc-item">
+          <div class="loc-dot"></div>
+          <div class="loc-name">NCG Multiplex Mall</div>
+          <div class="loc-dist">1 min</div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-dot"></div>
+          <div class="loc-name">Bus Stand, Vizianagaram</div>
+          <div class="loc-dist">1 min</div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-dot" style="background:var(--gold);"></div>
+          <div class="loc-name">Medicover Hospital</div>
+          <div class="loc-dist">3 min</div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-dot" style="background:var(--gold);"></div>
+          <div class="loc-name">Sri Chaitanya College</div>
+          <div class="loc-dist">3 min</div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-dot"></div>
+          <div class="loc-name">Sun School</div>
+          <div class="loc-dist">6 min</div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-dot"></div>
+          <div class="loc-name">Vizianagaram Railway Station</div>
+          <div class="loc-dist">6 min</div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-dot" style="background:var(--ink3);"></div>
+          <div class="loc-name">Bhogapuram Airport (proposed)</div>
+          <div class="loc-dist">30 min</div>
+        </div>
+      </div>
+      <div class="loc-map-box">
+        <div class="loc-map-title">Location map · Vizianagaram</div>
+        <svg viewBox="0 0 320 280" class="loc-map-svg">
+          <rect x="0" y="0" width="320" height="280" fill="#F2EBD8"/>
+          <path d="M60 80 L80 60 L100 90 L120 70 L140 100 L160 80 L200 120 L240 100 L280 140" stroke="#B89650" stroke-width="2" fill="none" opacity="0.4"/>
+          <path d="M40 140 L80 130 L120 150 L160 140 L200 160 L240 150 L300 170" stroke="#B89650" stroke-width="1.5" fill="none" opacity="0.35"/>
+          <path d="M160 40 L150 80 L160 100 L155 140 L160 160 L158 200 L160 240" stroke="#0D5C3A" stroke-width="1.5" fill="none" opacity="0.3"/>
+          <ellipse cx="155" cy="130" rx="18" ry="14" fill="rgba(0,150,200,0.15)" stroke="rgba(0,150,200,0.3)" stroke-width="1"/>
+          <text x="155" y="125" text-anchor="middle" font-size="7" fill="#0066AA" font-family="Jost,sans-serif">Peddha</text>
+          <text x="155" y="134" text-anchor="middle" font-size="7" fill="#0066AA" font-family="Jost,sans-serif">Cheruvu</text>
+          <circle cx="160" cy="190" r="7" fill="#0D5C3A"/>
+          <text x="170" y="195" font-size="9" fill="#0D5C3A" font-weight="bold" font-family="Jost,sans-serif">Royal Ridge</text>
+          <circle cx="115" cy="108" r="4" fill="#B89650"/>
+          <text x="122" y="112" font-size="8" fill="#7A6A50" font-family="Jost,sans-serif">Railway Stn</text>
+          <circle cx="175" cy="170" r="4" fill="#B89650"/>
+          <text x="182" y="174" font-size="8" fill="#7A6A50" font-family="Jost,sans-serif">Bus Stand</text>
+          <circle cx="185" cy="182" r="4" fill="#B89650"/>
+          <text x="192" y="186" font-size="8" fill="#7A6A50" font-family="Jost,sans-serif">Medicover</text>
+          <circle cx="130" cy="195" r="4" fill="#B89650"/>
+          <text x="100" y="207" font-size="8" fill="#7A6A50" font-family="Jost,sans-serif">Sri Chaitanya</text>
+          <circle cx="168" cy="160" r="4" fill="#B89650"/>
+          <text x="175" y="164" font-size="8" fill="#7A6A50" font-family="Jost,sans-serif">NCG Mall</text>
+        </svg>
+        <div style="display:flex;gap:16px;margin-top:10px;">
+          <div style="display:flex;align-items:center;gap:5px;"><div style="width:8px;height:8px;border-radius:50%;background:#0D5C3A;"></div><span style="font-size:10px;color:var(--ink3);">Royal Ridge</span></div>
+          <div style="display:flex;align-items:center;gap:5px;"><div style="width:8px;height:8px;border-radius:50%;background:#B89650;"></div><span style="font-size:10px;color:var(--ink3);">Key landmarks</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 8: PRICING ══════════════ -->
+<div class="page">
+  <div class="price-pg">
+    <div class="sec-head">
+      <div class="sec-no">07</div>
+      <div class="sec-line"></div>
+      <div class="sec-title">Pricing · prepared for Shiva</div>
+    </div>
+    <div class="price-hero">
+      <div class="price-hero-texture"></div>
+      <div>
+        <div class="ph-label">All-inclusive price · 2004 sq ft · Block A</div>
+        <div class="ph-val"><span>₹</span>98,00,000</div>
+        <div class="ph-note">Base price · car parking · RERA-registered · GST &amp; registration extra</div>
+      </div>
+      <div class="ph-badge">
+        <div class="ph-badge-val">EMI from<br>₹79,000/mo</div>
+        <div class="ph-badge-lbl">at 8.5% · 25yr</div>
+      </div>
+    </div>
+    <div class="price-breakdown">
+      <div class="pb-item">
+        <div class="pb-label">Base price</div>
+        <div class="pb-val">₹92,50,000</div>
+        <div class="pb-sub">₹4,890 per sq ft (SBA)</div>
+      </div>
+      <div class="pb-item">
+        <div class="pb-label">Car parking (basement)</div>
+        <div class="pb-val">₹3,50,000</div>
+        <div class="pb-sub">Allotted cellar parking</div>
+      </div>
+      <div class="pb-item">
+        <div class="pb-label">Club membership</div>
+        <div class="pb-val">₹2,00,000</div>
+        <div class="pb-sub">Lifetime · fully transferable</div>
+      </div>
+      <div class="pb-item">
+        <div class="pb-label">RERA &amp; legal</div>
+        <div class="pb-val">Included</div>
+        <div class="pb-sub">AP RERA P02280463128</div>
+      </div>
+    </div>
+    <div class="plan-grid">
+      <div>
+        <div class="plan-col-title">Payment schedule</div>
+        <div class="plan-row"><span class="plan-row-stage">On booking</span><span class="plan-row-val">10% · ₹9.8L</span></div>
+        <div class="plan-row"><span class="plan-row-stage">On approval</span><span class="plan-row-val">15% · ₹14.7L</span></div>
+        <div class="plan-row"><span class="plan-row-stage">On slab completion</span><span class="plan-row-val">25% · ₹24.5L</span></div>
+        <div class="plan-row"><span class="plan-row-stage">On handover</span><span class="plan-row-val">50% · ₹49L</span></div>
+      </div>
+      <div style="background:var(--parchment);padding:22px;">
+        <div class="plan-col-title">Home loan partners</div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.9;">HDFC Bank · SBI · ICICI<br>Axis Bank · Kotak Mahindra<br><br></div>
+        <div style="font-size:12px;color:var(--ink3);line-height:1.6;">Pre-approved loan assistance available. Our team can arrange a site visit and loan processing within 48 hours of your booking.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 9: CLOSING ══════════════ -->
+<div class="page">
+  <div class="closing-pg">
+    <div class="closing-texture"></div>
+    <div class="closing-left">
+      <div class="closing-title">Your family's<br>future <em>begins</em><br>here, Shiva.</div>
+      <div class="closing-ctas">
+        <div class="cta-primary">Schedule a site visit</div>
+        <div class="cta-secondary">Call: 91208 91208</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.25);text-align:center;margin-top:4px;">saiamrutharoyalridge@gmail.com</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.2);text-align:center;">saiamrutharoyalridge.com</div>
+      </div>
+    </div>
+    <div class="closing-right">
+      <img src="D:\websites\panola-resort-and-hotel-html-template-2024-08-29-01-58-38-utc\Panola Pac\Doc\images\1.png" alt="Royal Ridge">
+      <div class="closing-contact">
+        <div class="cc-line"><strong>Sandhyaa Constructions</strong></div>
+        <div class="cc-line">Darisipudi Raj Kumar · Managing Partner</div>
+        <div class="cc-line">Dr No. 13-4-24, Gunturuvari Street, Vizianagaram</div>
+        <div style="margin-top:8px;font-size:9px;color:rgba(255,255,255,0.2);">AP RERA No. P02280463128 · This brochure is an artist's impression and not a legal offering. Specifications subject to change.</div>
+      </div>
+    </div>
+  </div>
+  <div class="powered">Personalised brochure generated by <em>PropFlow AI</em> · propflow.in · Reference: PF-RR-SHIVA-2025</div>
+</div>
+</div>
